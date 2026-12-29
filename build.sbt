@@ -26,6 +26,11 @@ lazy val microservice = Project(appName, file("."))
     Test / parallelExecution := false
   )
   .disablePlugins(JUnitXmlReportPlugin) //Required to prevent https://github.com/scalatest/scalatest/issues/1427
+excludeDependencies ++= Seq(
+    ExclusionRule("com.rabbitmq", "amqp-client"),
+    ExclusionRule("io.netty", "netty-codec-base"),
+    ExclusionRule("io.netty", "netty-handler")
+)
 
 //Check both integration and normal scopes so formatAndTest can be applied when needed more easily.
 Test / test := (Test / test)
